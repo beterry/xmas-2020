@@ -182,3 +182,27 @@ main.grid {
         transform: translateY(105vh) translateX(0);
     }
 }
+
+/* Modern Scroll Effects */
+
+/* Hover Lift */
+.gallery-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px hsla(0, 0%, 0%, 0.1);
+}
+
+/* Scroll Reveal */
+.reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
