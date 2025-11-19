@@ -6,6 +6,15 @@ document.addEventListener('DOMContentLoaded', () => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('active');
                 observer.unobserve(entry.target);
+
+                // Cleanup after animation finishes to restore fast hover transitions
+                setTimeout(() => {
+                    entry.target.classList.remove('reveal', 'active');
+                    // We need to keep opacity 1, which is default for div, 
+                    // but we need to make sure --translate-y is reset if it was set by .active
+                    // actually, removing .active removes the override, so it goes back to .gallery-card default (0)
+                    // which is what we want.
+                }, 800); // Match the CSS transition duration
             }
         });
     }, {
