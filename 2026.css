@@ -83,7 +83,9 @@ main.grid {
 .gallery {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    /* Must exceed how far two tilted cards' corners can swing toward each other
+       (card width × sin(3°) × 2 ≈ 39px at the widest card); see scatter.js */
+    gap: 48px;
 }
 
 /* Section headings: the story's connecting lines between photo groups */
@@ -95,7 +97,7 @@ main.grid {
     line-height: 1.25;
     text-align: center;
     text-wrap: balance;
-    margin: 40px 0 8px;
+    margin: 16px 0 0;
     padding: 0 16px;
     transform: translateY(var(--translate-y, 0));
 }
@@ -111,12 +113,12 @@ main.grid {
 
 .section-heading.closing {
     font-size: 2.5rem;
-    margin-top: 56px;
+    margin-top: 32px;
 }
 
 .see-you {
     font-size: 2.5rem;
-    margin-top: 32px;
+    margin-top: 0;
     text-align: center;
 }
 
@@ -124,10 +126,7 @@ main.grid {
 .pair {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 16px;
-}
-
-.pair {
+    gap: 48px 40px; /* side-by-side tilted cards need room too */
     align-items: start;
 }
 

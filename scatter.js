@@ -2,8 +2,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const cards = document.querySelectorAll('.gallery-card');
 
     cards.forEach(card => {
-        // Random rotation between -6deg and 6deg
-        const rotation = Math.random() * 12 - 6;
+        // Random rotation between -3deg and 3deg. Keep this small: a tilted card's
+        // corner swings into its neighbor, and the .gallery gap in the CSS must
+        // cover the worst case (two neighbors tilted opposite ways).
+        const rotation = Math.random() * 6 - 3;
         // Random translation between -5px and 5px
         const x = Math.random() * 10 - 5;
         const y = Math.random() * 10 - 5;
